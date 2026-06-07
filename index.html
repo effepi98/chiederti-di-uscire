@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <title>Una domanda per te</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+      background: #ffe6f2;
+      margin: 0;
+      padding: 0;
+    }
+    .container {
+      margin-top: 80px;
+    }
+    h1 {
+      color: #d81b60;
+      font-size: 32px;
+    }
+    .buttons {
+      margin-top: 40px;
+    }
+    button {
+      font-size: 20px;
+      padding: 10px 25px;
+      margin: 10px;
+      border-radius: 8px;
+      border: none;
+      cursor: pointer;
+      transition: transform 0.1s ease, background 0.2s ease;
+    }
+    #si {
+      background: #4caf50;
+      color: white;
+    }
+    #si:hover {
+      background: #43a047;
+      transform: scale(1.05);
+    }
+    #no {
+      background: #f44336;
+      color: white;
+      position: relative;
+    }
+    #messaggio {
+      margin-top: 40px;
+      font-size: 24px;
+      color: #d81b60;
+      font-weight: bold;
+      min-height: 30px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Vuoi uscire con me?</h1>
+    <div class="buttons">
+      <button id="si">Sì</button>
+      <button id="no">No</button>
+    </div>
+    <div id="messaggio"></div>
+  </div>
+  <script>
+    const btnSi = document.getElementById("si");
+    const btnNo = document.getElementById("no");
+    const messaggio = document.getElementById("messaggio");
+    // Quando clicca su "Sì"
+    btnSi.addEventListener("click", () => {
+      messaggio.textContent = "Fantastico! Allora organizziamo qualcosa 😉";
+    });
+    // Rende il tasto "No" impossibile da cliccare
+    btnNo.addEventListener("mouseover", () => {
+      const maxX = window.innerWidth - btnNo.offsetWidth;
+      const maxY = window.innerHeight - btnNo.offsetHeight;
+      const randomX = Math.floor(Math.random() * maxX);
+      const randomY = Math.floor(Math.random() * maxY);
+      btnNo.style.position = "absolute";
+      btnNo.style.left = randomX + "px";
+      btnNo.style.top = randomY + "px";
+    });
+  </script>
+</body>
+</html>
